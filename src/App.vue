@@ -1,0 +1,68 @@
+
+
+
+
+<script setup>
+import { ref } from 'vue'
+
+const tarefas = ref([
+  { id: 1, desc: 'Prova Geografia', status: 'pendente' },
+  { id: 2, desc: 'Prova História', status: 'concluída' },
+  { id: 3, desc: 'Trabalho Desweb', status: 'pendente' }
+])
+
+const novaTarefa = ref('')
+const posicaoAlteral = ref(-1)
+
+function addTarefa(){
+  if(posicaoAlteral.value ==-1){
+    let maiorID = Math.max(...tarefas.value.map(item => item.id))
+  tarefas.value.push ({id: maiorID +1,
+    desc: novaTarefa.value,
+    status: 'pendente'});
+  } else{
+    tarefas.value [posicaoAlteral.value].desc= novaTarefa.value
+    posicaoAlteral.value= -1
+  }
+  novaTarefa.value = ''
+}
+
+function deleteTarefa(item){
+  const posicao = tarefas.value.findIndex( t => t.id === item.id)
+  tarefas.value.splice(posicao,1)
+}
+
+
+
+function editarTarefa(item){
+  posicaoAlteral.value= tarefas.value.findIndex( t=> t.id === item.id);
+  novaTarefa.value= tarefas.value[posicaoAlteral.value].desc;
+
+
+}
+</script>
+
+<template>
+  <div class="conteiner">
+    <input type="text" v-model="novaTarefa">
+    <button @click="addTarefa">adicionar</button>
+    <ul>
+
+      <li v-for="item in tarefas" :key="item.id">
+        {{ item.desc }}
+
+        <span>
+          <a href="#" @click.prevent="deleteTarefa(item)">Delete</a>
+          <a href="#" @click.prevent="editarTarefa(item)">edit</a>
+        </span>
+      </li>
+    </ul>
+
+  </div>
+
+
+
+</template>
+
+<style scoped>
+</style>
