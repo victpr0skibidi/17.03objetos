@@ -7,7 +7,7 @@ import { ref } from 'vue'
 
 const tarefas = ref([
   { id: 1, desc: 'Prova Geografia', status: 'pendente' },
-  { id: 2, desc: 'Prova História', status: 'concluída' },
+  { id: 2, desc: 'Prova História', status: 'concluida' },
   { id: 3, desc: 'Trabalho Desweb', status: 'pendente' }
 ])
 
@@ -40,6 +40,17 @@ function editarTarefa(item){
 
 
 }
+function marcarConcluida(id){
+  const posicao= tarefas.value.findIndex(t => t.id == id);
+  if(tarefas.value[posicao].status == 'concluida'){
+
+     tarefas.value[posicao].status = 'pendente'
+  } else {
+    tarefas.value[posicao].status ='concluida'
+  }
+
+  }
+
 </script>
 
 <template>
@@ -48,8 +59,17 @@ function editarTarefa(item){
     <button @click="addTarefa">adicionar</button>
     <ul>
 
-      <li v-for="item in tarefas" :key="item.id">
-        {{ item.desc }}
+      <li v-for="item in tarefas"
+       :key="item.id"
+
+       >
+       <span :class="{concluida: item.status =='concluida'}"
+        @click="marcarConcluida(item.id)">
+
+{{ item.desc }}
+       </span>
+
+
 
         <span>
           <a href="#" @click.prevent="deleteTarefa(item)">Delete</a>
@@ -65,4 +85,12 @@ function editarTarefa(item){
 </template>
 
 <style scoped>
+li{
+  cursor: pointer;
+}
+.concluida{
+  text-decoration: line-through;
+}
+
+
 </style>
