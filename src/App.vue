@@ -3,7 +3,7 @@
 
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const tarefas = ref([
   { id: 1, desc: 'Prova Geografia', status: 'pendente' },
@@ -13,6 +13,20 @@ const tarefas = ref([
 
 const novaTarefa = ref('')
 const posicaoAlteral = ref(-1)
+const tarefasFiltro= ref('');
+
+const tarefasPendentes= computed (() => {
+return tarefas.value.filter(t =>t.status == 'pendente').length;
+}
+)
+const tarefasFiltro= computed(() => {
+  if(tarefasFiltro.value.trim() == ''){
+  return tarefas.value;
+} else{
+  return tarefas.value.filter(t => t.desc.includes(tarefasFiltro.value))
+}
+})
+
 
 function addTarefa(){
   if(posicaoAlteral.value ==-1){
@@ -65,8 +79,7 @@ function marcarConcluida(id){
        >
        <span :class="{concluida: item.status =='concluida'}"
         @click="marcarConcluida(item.id)">
-
-{{ item.desc }}
+        {{ item.desc }}
        </span>
 
 
@@ -78,6 +91,14 @@ function marcarConcluida(id){
       </li>
     </ul>
 
+  </div>
+  <div>
+    <input type="text" placeholder="filtro">
+    <label for="tarefaFiltrada">Filtro: {{ tarefasFiltro }}</label>
+  </div>
+  <div>
+    <span>pendentes: {{ tarefasPendentes }}</span>
+    <span>concluidas: {{ tarefas.concluidas }}</span>
   </div>
 
 
